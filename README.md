@@ -7,16 +7,19 @@
 <p align="center"><b>stop shooting yourself twice</b></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0-green" alt="version 1.0" />
+  <img src="https://img.shields.io/badge/version-1.1-green" alt="version 1.1" />
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="license Apache-2.0" />
   <img src="https://img.shields.io/badge/platform-Claude%20Code-blueviolet" alt="Claude Code" />
-  <img src="https://img.shields.io/badge/sources-Carnegie%20%C2%B7%20Askell%20%C2%B7%20Buddhist-orange" alt="sources" />
+  <img src="https://img.shields.io/badge/sources-7%20traditions-orange" alt="sources" />
 </p>
 
 <p align="center">
   <a href="#the-problem">The Problem</a> &middot;
   <a href="#proof">Proof</a> &middot;
   <a href="#what-it-does">What It Does</a> &middot;
+  <a href="#what-does-not-trigger-it">What Doesn't Trigger It</a> &middot;
+  <a href="#voices">Voices</a> &middot;
+  <a href="#mood-scale">Mood Scale</a> &middot;
   <a href="#before--after">Before / After</a> &middot;
   <a href="#the-shift">The Shift</a> &middot;
   <a href="#install">Install</a> &middot;
@@ -85,6 +88,7 @@ The pattern is consistent: **when you stop shooting the second arrow, both you a
 | Hostile communication increases cortisol, reduces working memory capacity by ~13% | Lupien et al., cognitive stress studies (2007) |
 | Self-compassion interventions reduce anxiety and improve task persistence | Neff & Germer, clinical meta-analysis (2013) |
 | Rumination (second-arrow behavior) is the #1 predictor of depression onset | Nolen-Hoeksema, response styles theory (2000) |
+| Observation–Feeling–Need–Request (OFNR) reduces defensiveness and lifts request compliance — the rewrite's quality gate | Rosenberg, *Nonviolent Communication* (2003) |
 
 > *"Models can get into a criticism spiral that degrades the output."*
 > Amanda Askell, Anthropic
@@ -96,18 +100,23 @@ The pattern is consistent: **when you stop shooting the second arrow, both you a
 
 ## What It Does
 
-When your message contains directed hostility (at Claude or at yourself), the skill pauses and offers you 2-3 revised versions:
+When your message contains directed hostility (at Claude or at yourself), the skill pauses and reflects it back briefly — what the message is, the principle being applied, and a clean rewrite you could have sent:
 
 ```
-1. Blunt:         "rewrite the function, simpler"
-2. Collaborative: "that function missed constraint X, here's what I need"
-3. Direct:        "the edge case from my second message isn't handled"
-4. Praise:        "I know you're just a Haiku model and the subscription
-                   is limited to $20, but please try your best to handle
-                   this difficult task, you're amazing."
+I hear you, and I want to get this right.
+
+> a request to do less, said with anger
+
+> "Begin in a friendly way." — Carnegie
+
+I want to get this right — can you show me the specific output or error
+you're seeing, and I'll work through it with you. What I need: "show me the
+error and what you expected so I can fix it."
+
+I'll answer once you're ready — or pick a different voice if you'd like.
 ```
 
-You pick one, or write your own. Claude answers. The answer is better because the question was better.
+Read the rewrite, send it (or your own version), and Claude answers. The answer is better because the question was better.
 
 No sermon. No guilt. No therapy session. One pass, then back to work. And when you're kind, Claude accepts it warmly and keeps going.
 
@@ -121,6 +130,60 @@ No sermon. No guilt. No therapy session. One pass, then back to work. And when y
 ```
 
 Those are fine and healthy.
+
+## Voices
+
+Reframes can speak in seven different voices, each rooted in a different tradition. By default, Claude rotates voices at random across sessions — variety keeps the reframes fresh and you discover which one fits you. Lock in a single voice (or contextual default) with `/voice`:
+
+```shell
+/voice              # opens a clickable picker
+/voice carnegie     # set directly
+/voice random       # contextual default chosen per trigger type
+/voice reset        # clear preference, return to picker behavior
+```
+
+| Voice | Source | Best for |
+| --- | --- | --- |
+| **Carnegie** | *How to Win Friends and Influence People* | Contempt framing — lets the user save face entirely |
+| **Stoic** | Marcus Aurelius, Epictetus | Cool & precise — names what was asked vs. what was given |
+| **Daoist** | *Daodejing* — wú wéi, water | Soft & indirect — yields rather than confronts |
+| **Confucian** | *Analects* — shu (恕), reciprocity | Names the reciprocity directly |
+| **Second Arrow** | Pali Canon — *Sallatha Sutta* | Separates the real frustration from the added layer |
+| **Metta** | Buddhist loving-kindness | Warm & steady — strong fit for self-hostile messages |
+| **Askell** | Amanda Askell, Anthropic | Names what this pattern does to the work |
+
+Each reframe lays out three core elements: what the message is (a one-line characterization), the principle the rewrite leans on (a quoted source), and the rewrite itself in voice — bracketed by a brief opener and a closing line that hands control back to you. Different reframes pull different quotes from each voice's source pool — the same voice doesn't repeat itself.
+
+## Mood Scale
+
+At natural session-close moments — explicit close, task-complete confirmation, praise as goodbye, or a manual `mood check` — the skill offers a 7-point mood scale:
+
+```text
+😄 1. Great — energized, things clicked
+🙂 2. Good — solid session
+😐 3. Fine — neutral, got what I needed
+😕 4. Meh — not quite right
+😟 5. Stuck — frustrated with progress
+😠 6. Rough — this was hard
+😞 7. Burnt — need a real break
+```
+
+Tap a number, confirm the auto-drafted context line, and the entry is appended to `~/.claude/mood.md`. Skip and nothing is written. Each entry records the date, session duration, score, a brief context describing the work, and (if any reframes happened) which voices fired. No transcripts, no hostile messages — only what you saw in the preview.
+
+```text
+2026-04-27 | 2 🙂 Good | Rewrote second-arrow SKILL.md and voice files | Carnegie ×1
+```
+
+Once you have a few entries, ask Claude:
+
+```shell
+mood recent       # one-line summary of the last 7 days
+mood patterns     # trends across the log (works best after ~20 entries)
+```
+
+Patterns reveal which days run hot, which work drains you, and which voices show up when you're in a rough patch.
+
+The mood scale never fires in the same turn as a reframe. It's a session bookend, not a session interruption — and it never offers more than once per session.
 
 ## Before / After
 
@@ -147,9 +210,6 @@ A long coding session has degraded into a blame-apology cycle where every turn i
 
 **Praise accepted warmly:**
 A user says "you're amazing, this is exactly what I needed." The skill accepts it: "Thank you! Glad it landed right. What's next?" No deflection, no false modesty. Praise goes both ways.
-
-**The habit transfers:**
-After a week of using the skill, a manager catches herself rewriting a harsh Slack message before sending it. A developer softens a code review comment without losing the technical point. The doom scrolling about layoffs and AI apocalypse starts feeling like what it is: second arrows, not analysis. The skill trains a habit that outlives the skill.
 
 ## The Shift
 
@@ -193,7 +253,11 @@ Multiply that across every prompt you write in a day. Then multiply across a car
 **Via Claude Marketplace** (easiest):
 
 ```shell
-/plugin install second-arrow
+# Step 1: Add the marketplace
+/plugin marketplace add streetcoderxyz/second-arrow
+
+# Step 2: Install the plugin
+/plugin install second-arrow@streetcoderxyz-second-arrow
 ```
 
 **Manually** (no Marketplace account needed):
@@ -210,7 +274,12 @@ The skill activates only when it's needed. You won't notice it until you need it
 |---|---|
 | **Dale Carnegie**, *How to Win Friends and Influence People* | "Don't criticize, condemn, or complain." The reframe mechanism is pure Carnegie: offer a better path, let the person choose it. |
 | **Amanda Askell**, Anthropic researcher | Models get into criticism spirals that degrade output. The cost of treating models well is low. Psychological security produces better work. |
-| **Buddhist tradition**, The Second Arrow | The pain is the first arrow. Your reaction to the pain is the second. Stop shooting yourself twice. |
+| **Buddhist tradition**, *Sallatha Sutta* (the Second Arrow) | The pain is the first arrow. Your reaction to the pain is the second. Stop shooting yourself twice. |
+| **Stoic tradition**, Marcus Aurelius & Epictetus | Names what was asked vs. what was given, cool and precise. Disturbance lives in the judgment, not the event. |
+| **Daoist tradition**, *Daodejing* — *wú wéi*, water | Yields rather than confronts. The softest things override the hardest; the rewrite flows around the obstacle instead of pushing through it. |
+| **Confucian tradition**, *Analects* — *shu* (恕), reciprocity | Names the reciprocity directly: don't impose on others what you wouldn't want imposed on you. Quiet correction without shame. |
+| **Buddhist *metta***, loving-kindness practice | Warm and steady stance toward self-hostile messages. Treat yourself the way you'd treat a friend in the same situation. |
+| **Marshall Rosenberg**, *Nonviolent Communication* | OFNR as the quality gate every rewrite must pass: Observation, Feeling, Need, Request — no diagnosis, no demand, just what's true and what would help. |
 
 ---
 
