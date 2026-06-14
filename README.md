@@ -250,23 +250,28 @@ Multiply that across every prompt you write in a day. Then multiply across a car
 
 ## Install
 
-**Via Claude Marketplace** (easiest):
+**Via npx skills** (recommended for new users):
 
 ```shell
-# Step 1: Add the marketplace
-/plugin marketplace add streetcoderxyz/second-arrow
+npx skills add streetcoderxyz/second-arrow
+```
 
-# Step 2: Install the plugin
+This installs second-arrow to your agent's default skills directory (e.g., `~/.claude/skills/` for Claude Code).
+
+**Via Claude Marketplace** (if you prefer the marketplace UI):
+
+```shell
+/plugin marketplace add streetcoderxyz/second-arrow
 /plugin install second-arrow@streetcoderxyz-second-arrow
 ```
 
-**Manually** (no Marketplace account needed):
+**Manually** (for development or pinned versions):
 
 ```shell
-git clone https://github.com/streetcoderxyz/second-arrow.git ~/.claude/plugins/second-arrow
+git clone https://github.com/streetcoderxyz/second-arrow.git ~/.claude/skills/second-arrow
 ```
 
-The skill activates only when it's needed. You won't notice it until you need it, and when you do, you'll be glad it's there.
+All three methods install the same skill. Choose whichever fits your workflow.
 
 ## Sources
 

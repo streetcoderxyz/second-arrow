@@ -1,0 +1,11 @@
+{
+  "name": "second-arrow",
+  "description": "Stop shooting yourself twice. Coaches healthier human-AI interaction using Carnegie, Askell, and Buddhist non-reactivity.",
+  "version": "1.1.0",
+  "author": "streetcoderxyz",
+  "repository": "https://github.com/streetcoderxyz/second-arrow",
+  "license": "MIT",
+  "platforms": ["claude", "cursor", "opencode"],
+  "installPath": "./",
+  "keywords": ["skill", "communication", "tone", "mindfulness", "collaboration"]
+}
