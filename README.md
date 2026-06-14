@@ -250,28 +250,55 @@ Multiply that across every prompt you write in a day. Then multiply across a car
 
 ## Install
 
-**Via npx skills** (recommended for new users):
+second-arrow ships for four agent CLIs from a single repository. All providers share one `skills/` tree at the root — no per-provider duplication. Each provider's manifest lives in its own top-level dotted directory.
+
+| Provider | Manifest | Per-prompt scanning | Full guide |
+|---|---|---|---|
+| **Claude Code** | `.claude-plugin/plugin.json` | ✅ via Skill tool | (below) |
+| **Codex CLI / app** | `.codex-plugin/plugin.json` | ✅ via `UserPromptSubmit` hook | [installs/codex.md](installs/codex.md) |
+| **Gemini CLI** | `gemini-extension.json` | ✅ via `BeforeAgent` hook | [installs/gemini.md](installs/gemini.md) |
+| **GitHub Copilot CLI** | `plugin.json` (root) | ⚠️ slash-invocable only | [installs/copilot.md](installs/copilot.md) |
+
+### Claude Code
 
 ```shell
-npx skills add streetcoderxyz/second-arrow
-```
-
-This installs second-arrow to your agent's default skills directory (e.g., `~/.claude/skills/` for Claude Code).
-
-**Via Claude Marketplace** (if you prefer the marketplace UI):
-
-```shell
+# Via the plugin marketplace
 /plugin marketplace add streetcoderxyz/second-arrow
 /plugin install second-arrow@streetcoderxyz-second-arrow
+
+# Or manually
+git clone https://github.com/streetcoderxyz/second-arrow.git ~/.claude/plugins/second-arrow
 ```
 
-**Manually** (for development or pinned versions):
+### Codex CLI / Codex app
 
 ```shell
-git clone https://github.com/streetcoderxyz/second-arrow.git ~/.claude/skills/second-arrow
+mkdir -p ~/.codex/plugins
+git clone https://github.com/streetcoderxyz/second-arrow.git ~/.codex/plugins/second-arrow
+# then add to ~/.codex/config.toml:
+#   [features]
+#   plugin_hooks = true
 ```
 
-All three methods install the same skill. Choose whichever fits your workflow.
+Full instructions in [installs/codex.md](installs/codex.md).
+
+### Gemini CLI
+
+```shell
+git clone https://github.com/streetcoderxyz/second-arrow.git ~/.gemini/extensions/second-arrow
+# then merge .gemini/settings.snippet.json into ~/.gemini/settings.json
+```
+
+Full instructions in [installs/gemini.md](installs/gemini.md).
+
+### GitHub Copilot CLI
+
+```shell
+mkdir -p ~/.copilot/plugins
+git clone https://github.com/streetcoderxyz/second-arrow.git ~/.copilot/plugins/second-arrow
+```
+
+Per-prompt scanning is not enforceable on Copilot CLI today (hook is read-only). See [installs/copilot.md](installs/copilot.md) for the limitation.
 
 ## Sources
 

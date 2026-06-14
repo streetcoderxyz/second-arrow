@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "type": "command",
+        "command": "${CODEX_PLUGIN_DIR}/hooks/codex-tone-gate.sh",
+        "timeout": 3000
+      }
+    ]
+  }
+}
