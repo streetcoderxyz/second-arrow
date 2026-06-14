@@ -1,0 +1,11 @@
+{
+  "name": "second-arrow",
+  "version": "1.1.0",
+  "description": "Stop shooting yourself twice. Reframes hostile/self-hostile messages and accepts praise warmly. Slash-invocable; per-prompt enforcement awaits Copilot prompt-injection hooks (gh/copilot-cli#1023, #1139).",
+  "author": {
+    "name": "streetcoderxyz"
+  },
+  "license": "MIT",
+  "keywords": ["communication", "tone", "mindfulness"],
+  "skills": ["skills/"]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@streetcoderxyz/second-arrow",
+  "version": "1.1.0",
+  "description": "Stop shooting yourself twice. Coaches healthier human-AI interaction.",
+  "type": "module",
+  "author": "streetcoderxyz",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/streetcoderxyz/second-arrow.git"
+  },
+  "keywords": ["skill", "claude-code", "tone", "communication", "mindfulness"],
+  "scripts": {
+    "validate": "node validate.js"
+  },
+  "files": [
+    "skill.json",
+    "commands/",
+    "providers/",
+    "scripts/",
+    "skills/",
+    ".claude-plugin/",
+    "README.md",
+    "LICENSE",
+    "PRIVACY.md"
+  ]
+}

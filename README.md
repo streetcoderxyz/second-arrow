@@ -250,23 +250,55 @@ Multiply that across every prompt you write in a day. Then multiply across a car
 
 ## Install
 
-**Via Claude Marketplace** (easiest):
+second-arrow ships for four agent CLIs from a single repository. All providers share one `skills/` tree at the root — no per-provider duplication. Each provider's manifest lives in its own top-level dotted directory.
+
+| Provider | Manifest | Per-prompt scanning | Full guide |
+|---|---|---|---|
+| **Claude Code** | `.claude-plugin/plugin.json` | ✅ via Skill tool | (below) |
+| **Codex CLI / app** | `.codex-plugin/plugin.json` | ✅ via `UserPromptSubmit` hook | [installs/codex.md](installs/codex.md) |
+| **Gemini CLI** | `gemini-extension.json` | ✅ via `BeforeAgent` hook | [installs/gemini.md](installs/gemini.md) |
+| **GitHub Copilot CLI** | `plugin.json` (root) | ⚠️ slash-invocable only | [installs/copilot.md](installs/copilot.md) |
+
+### Claude Code
 
 ```shell
-# Step 1: Add the marketplace
+# Via the plugin marketplace
 /plugin marketplace add streetcoderxyz/second-arrow
-
-# Step 2: Install the plugin
 /plugin install second-arrow@streetcoderxyz-second-arrow
-```
 
-**Manually** (no Marketplace account needed):
-
-```shell
+# Or manually
 git clone https://github.com/streetcoderxyz/second-arrow.git ~/.claude/plugins/second-arrow
 ```
 
-The skill activates only when it's needed. You won't notice it until you need it, and when you do, you'll be glad it's there.
+### Codex CLI / Codex app
+
+```shell
+mkdir -p ~/.codex/plugins
+git clone https://github.com/streetcoderxyz/second-arrow.git ~/.codex/plugins/second-arrow
+# then add to ~/.codex/config.toml:
+#   [features]
+#   plugin_hooks = true
+```
+
+Full instructions in [installs/codex.md](installs/codex.md).
+
+### Gemini CLI
+
+```shell
+git clone https://github.com/streetcoderxyz/second-arrow.git ~/.gemini/extensions/second-arrow
+# then merge .gemini/settings.snippet.json into ~/.gemini/settings.json
+```
+
+Full instructions in [installs/gemini.md](installs/gemini.md).
+
+### GitHub Copilot CLI
+
+```shell
+mkdir -p ~/.copilot/plugins
+git clone https://github.com/streetcoderxyz/second-arrow.git ~/.copilot/plugins/second-arrow
+```
+
+Per-prompt scanning is not enforceable on Copilot CLI today (hook is read-only). See [installs/copilot.md](installs/copilot.md) for the limitation.
 
 ## Sources
 

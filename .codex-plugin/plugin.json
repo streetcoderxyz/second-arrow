@@ -1,0 +1,13 @@
+{
+  "name": "second-arrow",
+  "version": "1.1.0",
+  "description": "Stop shooting yourself twice. Reframes hostile/self-hostile messages and accepts praise warmly. Scans every prompt via UserPromptSubmit hook.",
+  "displayName": "Second Arrow",
+  "category": "productivity",
+  "author": {
+    "name": "streetcoderxyz"
+  },
+  "license": "MIT",
+  "skills": ["./skills"],
+  "hooks": "./hooks/codex.json"
+}
