@@ -6,7 +6,7 @@
 
 ## What this plugin does
 
-Second Arrow is a skill for Claude Code and Codex that coaches healthier human-AI interaction. Your assistant reads its instructions as part of the session.
+Second Arrow is a skill for coding agents that coaches healthier human-AI interaction. Your assistant reads its instructions as part of the session.
 
 ## Data collection
 
@@ -18,7 +18,7 @@ Your assistant's own handling of session data is governed by its provider's priv
 
 ## Data storage
 
-When you choose a voice, Claude Code stores the preference in memory and Codex stores it in `${CODEX_HOME:-$HOME/.codex}/second-arrow/voice`. When you confirm a mood entry, Claude Code appends it to `~/.claude/mood.md` and Codex appends it to `${CODEX_HOME:-$HOME/.codex}/second-arrow/mood.md`. The entry contains the score, a short session summary you previewed, timing, and any reframe voices used. The skill leaves transcripts and quoted hostile messages out of that log.
+When you choose a voice, Claude Code stores the preference in memory and Codex stores it in `${CODEX_HOME:-$HOME/.codex}/second-arrow/voice`. In Pi, the voice choice applies to the current conversation. When you confirm a mood entry, Claude Code appends it to `~/.claude/mood.md`, Codex appends it to `${CODEX_HOME:-$HOME/.codex}/second-arrow/mood.md`, and Pi appends it to `${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/second-arrow/mood.md`. The entry contains the score, a short session summary you previewed, timing, and any reframe voices used. The skill leaves transcripts and quoted hostile messages out of that log.
 
 ## Children's privacy
 

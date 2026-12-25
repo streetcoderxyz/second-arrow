@@ -257,12 +257,13 @@ Install the standalone skill with the `skills` CLI and select your agent when pr
 npx skills add streetcoderxyz/second-arrow
 ```
 
-Second Arrow ships for four agent CLIs from a single repository. All providers share `skills/second-arrow/`.
+All supported agents share `skills/second-arrow/`.
 
 | Provider | Manifest | Per-prompt scanning | Full guide |
 |---|---|---|---|
 | **Claude Code** | `.claude-plugin/plugin.json` | ✅ via Skill tool | (below) |
 | **Codex CLI / app** | `SKILL.md` or `.codex-plugin/plugin.json` | Optional trusted `UserPromptSubmit` hook | [installs/codex.md](installs/codex.md) |
+| **Pi** | `package.json` | Skill selection or `/skill:second-arrow` | [below](#pi) |
 | **Gemini CLI** | `gemini-extension.json` | ✅ via `BeforeAgent` hook | [installs/gemini.md](installs/gemini.md) |
 | **GitHub Copilot CLI** | `plugin.json` (root) | ⚠️ slash-invocable only | [installs/copilot.md](installs/copilot.md) |
 
@@ -286,6 +287,14 @@ npx skills add streetcoderxyz/second-arrow --skill second-arrow --agent codex --
 ```
 
 Start a new Codex session and invoke `$second-arrow`. Use `$second-arrow voice` to list voices. See the guide for [installing with automatic prompt scanning](installs/codex.md).
+
+### Pi
+
+```shell
+pi install git:github.com/streetcoderxyz/second-arrow
+```
+
+Start Pi and use `/skill:second-arrow` to invoke the skill. For a mood check-in, use `/skill:second-arrow mood check`.
 
 ### Gemini CLI
 

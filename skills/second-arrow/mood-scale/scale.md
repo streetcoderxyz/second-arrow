@@ -4,6 +4,7 @@ End-of-session mood check-in. Choose the log path for the current host.
 
 - Claude Code uses `~/.claude/mood.md`.
 - Codex uses `${CODEX_HOME:-$HOME/.codex}/second-arrow/mood.md`.
+- Pi uses `${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/second-arrow/mood.md`.
 
 Never fires in the same turn as a voice reframe.
 

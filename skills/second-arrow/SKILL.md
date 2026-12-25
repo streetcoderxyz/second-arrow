@@ -16,7 +16,7 @@ metadata:
 
 ## Invocation
 
-Scan tone before responding whenever this skill is loaded. In Claude Code, use the skill on every prompt. In Codex, the standalone skill can be selected by Codex or invoked with `$second-arrow`. With the plugin hook enabled and trusted, it is requested on every submitted prompt.
+Scan tone before responding whenever this skill is loaded. In Claude Code, use the skill on every prompt. In Codex, the standalone skill can be selected by Codex or invoked with `$second-arrow`. With the plugin hook enabled and trusted, it is requested on every submitted prompt. In Pi, invoke it with `/skill:second-arrow` or let Pi select it when relevant.
 
 - In Codex, handle `$second-arrow voice [name | random | reset]` using [the Codex voice settings](references/codex-voice.md). Resolve the configured voice using that file when a reframe needs it. In Claude Code, use the existing `/voice` command and its stored preference.
 - Handle explicit mood requests (`mood check`, `mood recent`, `mood patterns`) using [the mood scale](mood-scale/scale.md). Route explicit voice and mood requests before tone scanning.
@@ -80,7 +80,7 @@ For praise: respond in the configured voice warmly, then continue (no quote bloc
 
 **If unconfigured — hostile or self-hostile messages:**
 
-Pick a voice at random from the seven (Carnegie, Stoic, Daoist, Confucian, Second Arrow, Metta, Askell) and skip straight to the rewrite. Offer the host's voice setting command if the user wants consistency (`/voice <name>` in Claude Code or `$second-arrow voice <name>` in Codex).
+Pick a voice at random from the seven (Carnegie, Stoic, Daoist, Confucian, Second Arrow, Metta, Askell) and skip straight to the rewrite. If the user wants consistency, offer `/voice <name>` in Claude Code or `$second-arrow voice <name>` in Codex. In Pi, honor a voice named by the user for the current conversation.
 
 ```
 [one-sentence observation — no lecture]
@@ -91,7 +91,7 @@ Pick a voice at random from the seven (Carnegie, Stoic, Daoist, Confucian, Secon
 
 [rewrite in the randomly-chosen voice — prose ending with an inner "[clean alternative phrasing]" the user could have sent]
 
-(in the <voice> voice — use the host's voice setting command to lock one in)
+(in the <voice> voice)
 ```
 
 **Never emit literal placeholders.** Bracketed text in voice files (`[expected behavior]`, `[what appeared]`, etc.) is template scaffolding, not output. If the user's message lacks the concrete details a voice's rewrite would need, either (a) reword the request to *ask for* the specifics rather than substitute them, or (b) pick a different voice that doesn't depend on specifics (Carnegie, Daoist, Confucian, Second Arrow, Metta all work on pure hostility without concrete complaints; Stoic and Askell lean on specifics). A literal `[placeholder]` reaching the user is always a bug.

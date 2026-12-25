@@ -9,7 +9,10 @@
     "type": "git",
     "url": "https://github.com/streetcoderxyz/second-arrow.git"
   },
-  "keywords": ["skill", "claude-code", "codex", "tone", "communication", "mindfulness"],
+  "keywords": ["pi-package", "skill", "claude-code", "codex", "tone", "communication", "mindfulness"],
+  "pi": {
+    "skills": ["./skills/second-arrow"]
+  },
   "scripts": {
     "validate": "node validate.js"
   },
