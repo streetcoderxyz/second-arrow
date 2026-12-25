@@ -1,37 +1,33 @@
-# second-arrow — Codex CLI / Codex app
+# Second Arrow for Codex
 
-Stop shooting yourself twice. Tone-scanning reframer for Codex CLI and the Codex desktop app.
+## Install the standalone skill
 
-## What you get
-
-- **Per-prompt tone scan** via a `UserPromptSubmit` hook. Fires on every user turn before the model responds.
-- **Seven reframe voices** (Carnegie, Stoic, Daoist, Confucian, Second Arrow, Metta, Askell).
-- **`/voice` slash command** (via the canonical `commands/voice.md`).
-- **Mood scale** at session-end cues.
-
-## Install
+From a checkout of this repository, copy the whole skill folder so Codex can read the voice and mood resources:
 
 ```shell
-# Clone the repo directly into your Codex plugins dir
-mkdir -p ~/.codex/plugins
-git clone https://github.com/streetcoderxyz/second-arrow.git \
-  ~/.codex/plugins/second-arrow
-
-# Enable plugin-bundled hooks in Codex config.
-# Edit ~/.codex/config.toml and add (or update):
-#
-#   [features]
-#   plugin_hooks = true
+mkdir -p "$HOME/.agents/skills"
+cp -R skills/second-arrow "$HOME/.agents/skills/"
 ```
 
-Restart Codex CLI. Verify with `/voice` — you should see the picker.
+For a project-only installation, copy the folder into that project's `.agents/skills/` instead. Start a new Codex session, open `/skills` in the CLI or type `$` in the composer, and select `second-arrow`. You can also type `$second-arrow` with your request. Codex can select the skill when a prompt matches its description.
 
-## How it works
+## Install the plugin for per-prompt scanning
 
-Codex finds `.codex-plugin/plugin.json` at the plugin root. The manifest points at the shared `./skills/` directory (canonical) and `./hooks/codex.json` (which wires `UserPromptSubmit` → `hooks/codex-tone-gate.sh`).
+From a checkout of this repository:
 
-The hook script emits a thin `additionalContext` instruction that points the model at `skills/second-arrow/SKILL.md`. The model does the tone judgment — the hook just guarantees the skill is consulted on every turn.
+```shell
+codex plugin marketplace add "$PWD"
+codex plugin add second-arrow@streetcoderxyz-second-arrow
+```
 
-## Why `plugin_hooks = true` is required
+In the desktop app, the same marketplace exposes Second Arrow in the Plugins directory. Start a new session and review and trust the bundled hook via `/hooks` in the CLI or **Settings > Hooks** in the app. The trusted `UserPromptSubmit` hook supplies a reminder to use the shared skill on each submitted prompt. The hook discards its input and leaves tone judgment to Codex.
 
-Codex disables plugin-bundled hooks by default for safety. Setting `[features] plugin_hooks = true` in `~/.codex/config.toml` opts you in. Only enable plugins you trust.
+## Voices and mood check-ins
+
+- `$second-arrow voice` shows the current preference and the seven voices.
+- `$second-arrow voice stoic` chooses a voice. Use `random` for selection by trigger or `reset` to clear the preference.
+- `$second-arrow mood check` starts a check-in. Use `mood recent` or `mood patterns` with the skill to read the log.
+
+Codex stores the voice preference and confirmed mood entries under `${CODEX_HOME:-$HOME/.codex}/second-arrow/`.
+
+See the official guides for [building skills](https://developers.openai.com/plugins/build/skills) and [reviewing hooks](https://learn.chatgpt.com/docs/hooks).

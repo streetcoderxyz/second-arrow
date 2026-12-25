@@ -2,34 +2,23 @@
 
 **Second Arrow** by StreetCoder
 
-**Last updated:** 2026-04-20
+**Last updated:** 2026-12-25
 
 ## What this plugin does
 
-Second Arrow is a Claude Code skill that coaches healthier human-AI interaction. It runs entirely within your local Claude Code session.
+Second Arrow is a skill for Claude Code and Codex that coaches healthier human-AI interaction. Your assistant reads its instructions as part of the session.
 
 ## Data collection
 
-**We collect nothing.** Zero. None.
-
-- No messages are stored, logged, or transmitted
-- No analytics or telemetry
-- No user accounts or registration
-- No cookies or tracking
-- No external API calls
-- No data leaves your machine
-
-## How it works
-
-The skill is a set of markdown instructions loaded into Claude's context window during your session. It influences how Claude responds to hostile, self-hostile, or praising messages. All processing happens locally within the Claude Code runtime.
+StreetCoder receives no data from the skill. The optional Codex hook discards the prompt it receives and returns a fixed reminder to load the skill.
 
 ## Third-party services
 
-This plugin does not connect to any third-party services. It has no network dependencies beyond what Claude Code itself requires.
+Your assistant's own handling of session data is governed by its provider's privacy settings and policies.
 
 ## Data storage
 
-No data is stored. The skill has no database, no file writes, no persistent state. When your session ends, nothing remains.
+When you choose a voice, Claude Code stores the preference in memory and Codex stores it in `${CODEX_HOME:-$HOME/.codex}/second-arrow/voice`. When you confirm a mood entry, Claude Code appends it to `~/.claude/mood.md` and Codex appends it to `${CODEX_HOME:-$HOME/.codex}/second-arrow/mood.md`. The entry contains the score, a short session summary you previewed, timing, and any reframe voices used. The skill leaves transcripts and quoted hostile messages out of that log.
 
 ## Children's privacy
 

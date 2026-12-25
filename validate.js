@@ -14,6 +14,19 @@ const checks = [
     test: () => fs.existsSync(path.join(__dirname, '.claude-plugin/plugin.json'))
   },
   {
+    name: 'Codex plugin manifest points to a skill and hook configuration',
+    test: () => {
+      const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '.codex-plugin/plugin.json'), 'utf8'));
+      return fs.existsSync(path.join(__dirname, manifest.skills, 'second-arrow/SKILL.md')) &&
+        fs.existsSync(path.join(__dirname, manifest.hooks));
+    }
+  },
+  {
+    name: 'Codex hook script and voice settings exist',
+    test: () => fs.existsSync(path.join(__dirname, 'hooks/codex-tone-gate.sh')) &&
+      fs.existsSync(path.join(__dirname, 'skills/second-arrow/references/codex-voice.md'))
+  },
+  {
     name: 'commands/voice.md exists',
     test: () => fs.existsSync(path.join(__dirname, 'commands/voice.md'))
   },
@@ -57,4 +70,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('✅ Skill structure is valid for Vercel + Claude deployment');
+console.log('✅ Skill structure is valid for Vercel, Claude Code, and Codex');

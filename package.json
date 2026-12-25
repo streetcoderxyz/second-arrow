@@ -9,7 +9,7 @@
     "type": "git",
     "url": "https://github.com/streetcoderxyz/second-arrow.git"
   },
-  "keywords": ["skill", "claude-code", "tone", "communication", "mindfulness"],
+  "keywords": ["skill", "claude-code", "codex", "tone", "communication", "mindfulness"],
   "scripts": {
     "validate": "node validate.js"
   },
@@ -20,6 +20,10 @@
     "scripts/",
     "skills/",
     ".claude-plugin/",
+    ".codex-plugin/",
+    "hooks/codex.json",
+    "hooks/codex-tone-gate.sh",
+    "installs/codex.md",
     "README.md",
     "LICENSE",
     "PRIVACY.md"

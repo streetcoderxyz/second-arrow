@@ -1,13 +1,16 @@
 {
   "name": "second-arrow",
   "version": "1.1.0",
-  "description": "Stop shooting yourself twice. Reframes hostile/self-hostile messages and accepts praise warmly. Scans every prompt via UserPromptSubmit hook.",
-  "displayName": "Second Arrow",
-  "category": "productivity",
+  "description": "Reframe personal hostility and harsh self-talk, acknowledge praise, and check in at session close.",
   "author": {
     "name": "streetcoderxyz"
   },
   "license": "MIT",
-  "skills": ["./skills"],
-  "hooks": "./hooks/codex.json"
+  "skills": "./skills/",
+  "hooks": "./hooks/codex.json",
+  "interface": {
+    "displayName": "Second Arrow",
+    "shortDescription": "Reframe harsh messages and check in at session close.",
+    "category": "Productivity"
+  }
 }

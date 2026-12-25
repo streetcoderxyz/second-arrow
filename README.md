@@ -10,6 +10,7 @@
   <img src="https://img.shields.io/badge/version-1.1-green" alt="version 1.1" />
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="license Apache-2.0" />
   <img src="https://img.shields.io/badge/platform-Claude%20Code-blueviolet" alt="Claude Code" />
+  <img src="https://img.shields.io/badge/platform-Codex-black" alt="Codex" />
   <img src="https://img.shields.io/badge/sources-7%20traditions-orange" alt="sources" />
 </p>
 
@@ -28,7 +29,7 @@
 
 ---
 
-A [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill that coaches healthier human-AI interaction. **Not by policing your language, but by offering you a better version of what you were trying to say.** One reframe, then back to work.
+A skill for Claude Code and Codex that coaches healthier human-AI interaction. It offers a brief reframe for personally hostile messages and harsh self-talk. One reframe, then back to work.
 
 Based on the observation that hostile prompts produce measurably worse AI output. So we made the fix a one-folder install.
 
@@ -168,7 +169,7 @@ At natural session-close moments — explicit close, task-complete confirmation,
 😞 7. Burnt — need a real break
 ```
 
-Tap a number, confirm the auto-drafted context line, and the entry is appended to `~/.claude/mood.md`. Skip and nothing is written. Each entry records the date, session duration, score, a brief context describing the work, and (if any reframes happened) which voices fired. No transcripts, no hostile messages — only what you saw in the preview.
+Pick a number and confirm the draft entry to save it. Claude Code appends it to `~/.claude/mood.md`. Codex uses `${CODEX_HOME:-$HOME/.codex}/second-arrow/mood.md`. Each entry records the date, session duration, score, a brief description of the work, and any reframe voices used during the session.
 
 ```text
 2026-04-27 | 2 🙂 Good | Rewrote second-arrow SKILL.md and voice files | Carnegie ×1
@@ -250,12 +251,12 @@ Multiply that across every prompt you write in a day. Then multiply across a car
 
 ## Install
 
-second-arrow ships for four agent CLIs from a single repository. All providers share one `skills/` tree at the root — no per-provider duplication. Each provider's manifest lives in its own top-level dotted directory.
+Second Arrow ships for four agent CLIs from a single repository. All providers share `skills/second-arrow/`.
 
 | Provider | Manifest | Per-prompt scanning | Full guide |
 |---|---|---|---|
 | **Claude Code** | `.claude-plugin/plugin.json` | ✅ via Skill tool | (below) |
-| **Codex CLI / app** | `.codex-plugin/plugin.json` | ✅ via `UserPromptSubmit` hook | [installs/codex.md](installs/codex.md) |
+| **Codex CLI / app** | `SKILL.md` or `.codex-plugin/plugin.json` | Optional trusted `UserPromptSubmit` hook | [installs/codex.md](installs/codex.md) |
 | **Gemini CLI** | `gemini-extension.json` | ✅ via `BeforeAgent` hook | [installs/gemini.md](installs/gemini.md) |
 | **GitHub Copilot CLI** | `plugin.json` (root) | ⚠️ slash-invocable only | [installs/copilot.md](installs/copilot.md) |
 
@@ -272,15 +273,14 @@ git clone https://github.com/streetcoderxyz/second-arrow.git ~/.claude/plugins/s
 
 ### Codex CLI / Codex app
 
+From a checkout of this repository, install the standalone skill:
+
 ```shell
-mkdir -p ~/.codex/plugins
-git clone https://github.com/streetcoderxyz/second-arrow.git ~/.codex/plugins/second-arrow
-# then add to ~/.codex/config.toml:
-#   [features]
-#   plugin_hooks = true
+mkdir -p "$HOME/.agents/skills"
+cp -R skills/second-arrow "$HOME/.agents/skills/"
 ```
 
-Full instructions in [installs/codex.md](installs/codex.md).
+Start a new Codex session and invoke `$second-arrow`. Use `$second-arrow voice` to list voices. See the guide for [installing with automatic prompt scanning](installs/codex.md).
 
 ### Gemini CLI
 

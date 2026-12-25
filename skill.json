@@ -5,7 +5,7 @@
   "author": "streetcoderxyz",
   "repository": "https://github.com/streetcoderxyz/second-arrow",
   "license": "MIT",
-  "platforms": ["claude", "cursor", "opencode"],
+  "platforms": ["claude", "codex", "cursor", "opencode"],
   "installPath": "./",
   "keywords": ["skill", "communication", "tone", "mindfulness", "collaboration"]
 }

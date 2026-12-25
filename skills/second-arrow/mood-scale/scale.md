@@ -1,6 +1,9 @@
 # Mood Scale
 
-End-of-session mood check-in. Logs to `~/.claude/mood.md`.
+End-of-session mood check-in. Choose the log path for the current host.
+
+- Claude Code uses `~/.claude/mood.md`.
+- Codex uses `${CODEX_HOME:-$HOME/.codex}/second-arrow/mood.md`.
 
 Never fires in the same turn as a voice reframe.
 
@@ -35,7 +38,7 @@ Tap a number, or skip.
 
 ## Preview before writing
 
-Before touching `~/.claude/mood.md`, show a one-line preview and ask for confirmation:
+Before writing to the mood log, show a one-line preview and ask for confirmation:
 
 ```
 I'll log this:
@@ -45,7 +48,7 @@ YYYY-MM-DD | N [emoji] [label] | [context] | [Voice] ×N
 Good to save? (Or edit the context line if it's off.)
 ```
 
-The context line is Claude-drafted from the session's primary task. Write to the file only after the user confirms. If the user skips, do not write.
+Draft the context line from the session's primary task. Write to the file only after the user confirms.
 
 Concrete example of the filled-in preview line:
 
@@ -61,14 +64,14 @@ Omit the voice-picks segment entirely if no reframes happened this session:
 
 ## Log format
 
-Append to `~/.claude/mood.md` (create the file if it doesn't exist):
+Append to the host's mood log. Create the parent directory and file if needed. If the write fails, tell the user it was not saved.
 
 ```markdown
 ## YYYY-MM-DD
 
 **Session:** HH:MM — HH:MM (duration)
 **Score:** N [emoji] [label]
-**Context:** [Claude-drafted from the session's primary task]
+**Context:** [brief description of the session's primary task]
 **Voice picks:** [Voice] ×N
 **Note:**
 
