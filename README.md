@@ -251,6 +251,12 @@ Multiply that across every prompt you write in a day. Then multiply across a car
 
 ## Install
 
+Install the standalone skill with the `skills` CLI and select your agent when prompted. [Second Arrow on skills.sh](https://www.skills.sh/streetcoderxyz/second-arrow/second-arrow)
+
+```shell
+npx skills add streetcoderxyz/second-arrow
+```
+
 Second Arrow ships for four agent CLIs from a single repository. All providers share `skills/second-arrow/`.
 
 | Provider | Manifest | Per-prompt scanning | Full guide |
@@ -273,11 +279,10 @@ git clone https://github.com/streetcoderxyz/second-arrow.git ~/.claude/plugins/s
 
 ### Codex CLI / Codex app
 
-From a checkout of this repository, install the standalone skill:
+Install the standalone skill for Codex across all projects:
 
 ```shell
-mkdir -p "$HOME/.agents/skills"
-cp -R skills/second-arrow "$HOME/.agents/skills/"
+npx skills add streetcoderxyz/second-arrow --skill second-arrow --agent codex --global
 ```
 
 Start a new Codex session and invoke `$second-arrow`. Use `$second-arrow voice` to list voices. See the guide for [installing with automatic prompt scanning](installs/codex.md).
