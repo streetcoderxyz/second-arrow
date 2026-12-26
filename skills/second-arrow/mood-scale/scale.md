@@ -5,6 +5,11 @@ End-of-session mood check-in. Choose the log path for the current host.
 - Claude Code uses `~/.claude/mood.md`.
 - Codex uses `${CODEX_HOME:-$HOME/.codex}/second-arrow/mood.md`.
 - Pi uses `${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/second-arrow/mood.md`.
+- Antigravity uses `~/.gemini/second-arrow/mood.md`.
+- Muse Code uses `${XDG_DATA_HOME:-$HOME/.local/share}/muse/second-arrow/mood.md`.
+- DeepSeek Harness uses `${DSH_HOME:-$HOME/.dsh}/second-arrow/mood.md`.
+- Grok Build uses `${GROK_HOME:-$HOME/.grok}/second-arrow/mood.md`.
+- OpenClaw uses a mood log only in a private single-user conversation. Ask for a private file path before the first save or history lookup, and reuse that path in the current conversation. In a shared chat, keep the check-in conversational and leave mood history out of the response.
 
 Never fires in the same turn as a voice reframe.
 

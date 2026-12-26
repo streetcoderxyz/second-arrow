@@ -10,7 +10,7 @@ Second Arrow is a skill for coding agents that coaches healthier human-AI intera
 
 ## Data collection
 
-StreetCoder receives no data from the skill. The optional Codex hook discards the prompt it receives and returns a fixed reminder to load the skill.
+StreetCoder receives no data from the skill. The optional Codex and Muse hooks discard the prompts they receive and return a fixed reminder to load the skill.
 
 ## Third-party services
 
@@ -18,7 +18,9 @@ Your assistant's own handling of session data is governed by its provider's priv
 
 ## Data storage
 
-When you choose a voice, Claude Code stores the preference in memory and Codex stores it in `${CODEX_HOME:-$HOME/.codex}/second-arrow/voice`. In Pi, the voice choice applies to the current conversation. When you confirm a mood entry, Claude Code appends it to `~/.claude/mood.md`, Codex appends it to `${CODEX_HOME:-$HOME/.codex}/second-arrow/mood.md`, and Pi appends it to `${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/second-arrow/mood.md`. The entry contains the score, a short session summary you previewed, timing, and any reframe voices used. The skill leaves transcripts and quoted hostile messages out of that log.
+When you choose a voice, Claude Code stores the preference in memory and Codex stores it in `${CODEX_HOME:-$HOME/.codex}/second-arrow/voice`. In Pi and Antigravity, the voice choice applies to the current conversation. When you confirm a mood entry, Claude Code appends it to `~/.claude/mood.md`, Codex appends it to `${CODEX_HOME:-$HOME/.codex}/second-arrow/mood.md`, Pi appends it to `${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/second-arrow/mood.md`, and Antigravity appends it to `~/.gemini/second-arrow/mood.md`. The entry contains the score, a short session summary you previewed, timing, and any reframe voices used. The skill leaves transcripts and quoted hostile messages out of that log.
+
+In Muse Code, DeepSeek Harness, Grok Build, and OpenClaw, voice choices apply to the current conversation. Muse, Harness, and Grok store confirmed mood entries under `second-arrow/mood.md` in their user data directories. In OpenClaw, saving and reading mood entries requires a private conversation and a file path you supply.
 
 ## Children's privacy
 

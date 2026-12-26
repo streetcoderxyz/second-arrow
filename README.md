@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="license Apache-2.0" />
   <img src="https://img.shields.io/badge/platform-Claude%20Code-blueviolet" alt="Claude Code" />
   <img src="https://img.shields.io/badge/platform-Codex-black" alt="Codex" />
+  <img src="https://img.shields.io/badge/platform-Antigravity-blue" alt="Google Antigravity" />
   <img src="https://img.shields.io/badge/sources-7%20traditions-orange" alt="sources" />
 </p>
 
@@ -29,7 +30,7 @@
 
 ---
 
-A skill for Claude Code and Codex that coaches healthier human-AI interaction. It offers a brief reframe for personally hostile messages and harsh self-talk. One reframe, then back to work.
+A skill that coaches healthier human-AI interaction in Claude Code, Codex, Google Antigravity, and other coding agents. It offers a brief reframe for personally hostile messages and harsh self-talk. One reframe, then back to work.
 
 Based on the observation that hostile prompts produce measurably worse AI output. So we made the fix a one-folder install.
 
@@ -263,6 +264,11 @@ All supported agents share `skills/second-arrow/`.
 |---|---|---|---|
 | **Claude Code** | `.claude-plugin/plugin.json` | ✅ via Skill tool | (below) |
 | **Codex CLI / app** | `SKILL.md` or `.codex-plugin/plugin.json` | Optional trusted `UserPromptSubmit` hook | [installs/codex.md](installs/codex.md) |
+| **Google Antigravity** | `.antigravity-plugin/plugin.json` | Always-on plugin rule | [installs/antigravity.md](installs/antigravity.md) |
+| **Muse Code** | `.muse-plugin/plugin.json` | Optional approved `UserPromptSubmit` hook | [installs/muse.md](installs/muse.md) |
+| **DeepSeek Harness** | `package.json` and `cordis.patch.yml` | Skill selection or `/second-arrow` | [installs/deepseek-harness.md](installs/deepseek-harness.md) |
+| **OpenClaw** | Compatible Codex bundle | Skill selection or `/skill second-arrow` | [installs/openclaw.md](installs/openclaw.md) |
+| **Grok Build** | `plugin.json` (root) | Skill selection or `/second-arrow` | [installs/grok.md](installs/grok.md) |
 | **Pi** | `package.json` | Skill selection or `/skill:second-arrow` | [below](#pi) |
 | **Gemini CLI** | `gemini-extension.json` | ✅ via `BeforeAgent` hook | [installs/gemini.md](installs/gemini.md) |
 | **GitHub Copilot CLI** | `plugin.json` (root) | ⚠️ slash-invocable only | [installs/copilot.md](installs/copilot.md) |
@@ -287,6 +293,16 @@ npx skills add streetcoderxyz/second-arrow --skill second-arrow --agent codex --
 ```
 
 Start a new Codex session and invoke `$second-arrow`. Use `$second-arrow voice` to list voices. See the guide for [installing with automatic prompt scanning](installs/codex.md).
+
+### Google Antigravity
+
+From the Second Arrow checkout, run:
+
+```shell
+agy plugin install "$PWD"
+```
+
+Start a new conversation and use `/second-arrow` to invoke the skill directly. The enabled plugin also asks Antigravity to scan prompts automatically. See the [Antigravity guide](installs/antigravity.md) for workspace installation and usage.
 
 ### Pi
 

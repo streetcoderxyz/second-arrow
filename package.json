@@ -3,6 +3,7 @@
   "version": "1.1.0",
   "description": "Stop shooting yourself twice. Coaches healthier human-AI interaction.",
   "type": "module",
+  "main": "./providers/deepseek-harness.js",
   "author": "streetcoderxyz",
   "license": "MIT",
   "repository": {
@@ -13,20 +14,36 @@
   "pi": {
     "skills": ["./skills/second-arrow"]
   },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
   "scripts": {
     "validate": "node validate.js"
   },
   "files": [
+    "plugin.json",
+    "cordis.patch.yml",
     "skill.json",
     "commands/",
     "providers/",
     "scripts/",
     "skills/",
+    ".antigravity-plugin/",
     ".claude-plugin/",
     ".codex-plugin/",
+    ".muse-plugin/",
+    "rules/second-arrow.md",
     "hooks/codex.json",
     "hooks/codex-tone-gate.sh",
+    "hooks/muse-tone-gate.sh",
+    "installs/antigravity.md",
     "installs/codex.md",
+    "installs/deepseek-harness.md",
+    "installs/grok.md",
+    "installs/muse.md",
+    "installs/openclaw.md",
     "README.md",
     "LICENSE",
     "PRIVACY.md"

@@ -1,11 +1,6 @@
 ---
 name: second-arrow
-description: >
-  Scan prompts for personal hostility toward the assistant, self-hostile
-  framing, blame-apology drift, and praise or thanks. Offer a brief reframe
-  or acknowledge praise. Also handles voice preferences and session-end mood
-  check-ins. Treat task profanity, blunt phrasing, and direct output criticism
-  as ordinary feedback. In Claude Code, invoke on every user prompt.
+description: Reframe personal hostility, harsh self-talk, and blame-apology cycles. Acknowledge praise and thanks, choose a voice, and check in on mood at session close.
 license: MIT
 metadata:
   author: second-arrow
@@ -16,9 +11,12 @@ metadata:
 
 ## Invocation
 
-Scan tone before responding whenever this skill is loaded. In Claude Code, use the skill on every prompt. In Codex, the standalone skill can be selected by Codex or invoked with `$second-arrow`. With the plugin hook enabled and trusted, it is requested on every submitted prompt. In Pi, invoke it with `/skill:second-arrow` or let Pi select it when relevant.
+Scan tone before responding whenever this skill is loaded. In Claude Code, use the skill on every prompt. In Codex, the standalone skill can be selected by Codex or invoked with `$second-arrow`. With the plugin hook enabled and trusted, it is requested on every submitted prompt. In Pi, invoke it with `/skill:second-arrow` or let Pi select it when relevant. In Antigravity, the enabled plugin's always-on rule requests the skill for each prompt. Invoke it directly with `/second-arrow`.
 
+- In Muse Code, use `/second-arrow:second-arrow`. The approved plugin hook asks Muse to load this skill on every submitted prompt.
+- In DeepSeek Harness and Grok Build, use `/second-arrow` or let the agent select the skill. In OpenClaw, use `/skill second-arrow` or let the agent select it.
 - In Codex, handle `$second-arrow voice [name | random | reset]` using [the Codex voice settings](references/codex-voice.md). Resolve the configured voice using that file when a reframe needs it. In Claude Code, use the existing `/voice` command and its stored preference.
+- In Antigravity, Muse Code, DeepSeek Harness, OpenClaw, and Grok Build, keep voice choices in the current conversation. With the skill invoked, `voice` lists the seven voices and the current choice, `voice <name>` sets it, and `voice random` or `voice reset` restores default routing. Accept equivalent plain-language requests.
 - Handle explicit mood requests (`mood check`, `mood recent`, `mood patterns`) using [the mood scale](mood-scale/scale.md). Route explicit voice and mood requests before tone scanning.
 - For other messages, check for a session-close cue before treating praise as a voice trigger.
 
@@ -80,7 +78,7 @@ For praise: respond in the configured voice warmly, then continue (no quote bloc
 
 **If unconfigured — hostile or self-hostile messages:**
 
-Pick a voice at random from the seven (Carnegie, Stoic, Daoist, Confucian, Second Arrow, Metta, Askell) and skip straight to the rewrite. If the user wants consistency, offer `/voice <name>` in Claude Code or `$second-arrow voice <name>` in Codex. In Pi, honor a voice named by the user for the current conversation.
+Pick a voice at random from the seven (Carnegie, Stoic, Daoist, Confucian, Second Arrow, Metta, Askell) and skip straight to the rewrite. If the user wants consistency, offer `/voice <name>` in Claude Code, `$second-arrow voice <name>` in Codex, or `/second-arrow voice <name>` in Antigravity. In Pi, honor a voice named by the user for the current conversation.
 
 ```
 [one-sentence observation — no lecture]

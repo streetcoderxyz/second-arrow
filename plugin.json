@@ -1,7 +1,7 @@
 {
   "name": "second-arrow",
   "version": "1.1.0",
-  "description": "Stop shooting yourself twice. Reframes hostile/self-hostile messages and accepts praise warmly. Slash-invocable; per-prompt enforcement awaits Copilot prompt-injection hooks (gh/copilot-cli#1023, #1139).",
+  "description": "Reframe personal hostility and harsh self-talk, acknowledge praise, and check in at session close.",
   "author": {
     "name": "streetcoderxyz"
   },

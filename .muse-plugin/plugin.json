@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "name": "second-arrow",
+  "displayName": "Second Arrow",
+  "version": "1.1.0",
+  "description": "Reframe personal hostility and harsh self-talk, acknowledge praise, and check in at session close.",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "second-arrow",
+        "path": "skills/second-arrow/SKILL.md"
+      }
+    ],
+    "hooks": [
+      {
+        "id": "tone-gate",
+        "event": "UserPromptSubmit",
+        "command": ["sh", "hooks/muse-tone-gate.sh"],
+        "timeoutMs": 5000
+      }
+    ]
+  }
+}

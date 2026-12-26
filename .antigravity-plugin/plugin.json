@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "second-arrow",
+  "displayName": "Second Arrow",
+  "version": "1.1.0",
+  "description": "Reframe personal hostility and harsh self-talk, acknowledge praise, and check in at session close.",
+  "author": {
+    "name": "streetcoderxyz"
+  },
+  "homepage": "https://github.com/streetcoderxyz/second-arrow",
+  "repository": "https://github.com/streetcoderxyz/second-arrow",
+  "license": "MIT",
+  "keywords": ["communication", "tone", "mindfulness"],
+  "suggestedPrompts": [
+    "Show me the Second Arrow voices.",
+    "Reframe this message so the feedback stays direct: I'm so stupid for missing that bug.",
+    "Mood check"
+  ]
+}

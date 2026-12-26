@@ -11,6 +11,8 @@ The user invoked: `/voice $ARGUMENTS`
 
 ## How to handle the invocation
 
+In Grok Build, load the Second Arrow skill and handle `voice` with the supplied arguments using its conversation-level preference. The sections below apply to the Claude Code picker and memory.
+
 ### No args (`$ARGUMENTS` is empty)
 
 Read the stored voice preference from memory first (if any), then present an interactive picker using the **AskUserQuestion** tool so the user can click a voice instead of typing.

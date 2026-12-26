@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const packageManifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8'));
 
 const checks = [
   {
@@ -12,6 +13,50 @@ const checks = [
   {
     name: '.claude-plugin/plugin.json exists',
     test: () => fs.existsSync(path.join(__dirname, '.claude-plugin/plugin.json'))
+  },
+  {
+    name: 'Antigravity plugin manifest, shared skill, and always-on rule are available',
+    test: () => {
+      const manifestPath = path.join(__dirname, '.antigravity-plugin/plugin.json');
+      const rulePath = path.join(__dirname, 'rules/second-arrow.md');
+      if (!fs.existsSync(manifestPath) || !fs.existsSync(rulePath)) {
+        return false;
+      }
+
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      const rule = fs.readFileSync(rulePath, 'utf8');
+      return manifest.name === 'second-arrow' &&
+        manifest.version === packageManifest.version &&
+        /^---\r?\ntrigger: always_on\r?\n---/.test(rule) &&
+        fs.existsSync(path.join(__dirname, 'skills/second-arrow/SKILL.md'));
+    }
+  },
+  {
+    name: 'Muse plugin declares the shared skill and prompt hook',
+    test: () => {
+      const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '.muse-plugin/plugin.json'), 'utf8'));
+      const [skill] = manifest.capabilities.skills;
+      const [hook] = manifest.capabilities.hooks;
+      return manifest.version === packageManifest.version &&
+        skill.path === 'skills/second-arrow/SKILL.md' &&
+        fs.existsSync(path.join(__dirname, skill.path)) &&
+        hook.event === 'UserPromptSubmit' &&
+        fs.existsSync(path.join(__dirname, hook.command[1]));
+    }
+  },
+  {
+    name: 'DeepSeek Harness bundle declares its patch and provider',
+    test: () => fs.existsSync(path.join(__dirname, packageManifest.dsh.bundle.patch)) &&
+      fs.existsSync(path.join(__dirname, packageManifest.main))
+  },
+  {
+    name: 'Grok Build root manifest points to the shared skill',
+    test: () => {
+      const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'plugin.json'), 'utf8'));
+      return manifest.name === 'second-arrow' &&
+        manifest.version === packageManifest.version &&
+        manifest.skills.some(root => fs.existsSync(path.join(__dirname, root, 'second-arrow/SKILL.md')));
+    }
   },
   {
     name: 'Codex plugin manifest points to a skill and hook configuration',
@@ -70,4 +115,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('✅ Skill structure is valid for Vercel, Claude Code, and Codex');
+console.log('✅ Second Arrow package structure is valid');
