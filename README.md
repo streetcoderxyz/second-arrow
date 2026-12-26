@@ -262,16 +262,16 @@ All supported agents share `skills/second-arrow/`.
 
 | Provider | Manifest | Per-prompt scanning | Full guide |
 |---|---|---|---|
-| **Claude Code** | `.claude-plugin/plugin.json` | ✅ via Skill tool | (below) |
-| **Codex CLI / app** | `SKILL.md` or `.codex-plugin/plugin.json` | Optional trusted `UserPromptSubmit` hook | [installs/codex.md](installs/codex.md) |
-| **Google Antigravity** | `.antigravity-plugin/plugin.json` | Always-on plugin rule | [installs/antigravity.md](installs/antigravity.md) |
-| **Muse Code** | `.muse-plugin/plugin.json` | Optional approved `UserPromptSubmit` hook | [installs/muse.md](installs/muse.md) |
-| **DeepSeek Harness** | `package.json` and `cordis.patch.yml` | Skill selection or `/second-arrow` | [installs/deepseek-harness.md](installs/deepseek-harness.md) |
-| **OpenClaw** | Compatible Codex bundle | Skill selection or `/skill second-arrow` | [installs/openclaw.md](installs/openclaw.md) |
-| **Hermes Agent** | `plugin.yaml` | `pre_llm_call` hook | [installs/hermes.md](installs/hermes.md) |
-| **Grok Build** | `plugin.json` (root) | Skill selection or `/second-arrow` | [installs/grok.md](installs/grok.md) |
-| **Pi** | `package.json` | Skill selection or `/skill:second-arrow` | [below](#pi) |
-| **GitHub Copilot CLI** | `plugin.json` (root) | ⚠️ slash-invocable only | [installs/copilot.md](installs/copilot.md) |
+| ✴️ **Claude Code** | `.claude-plugin/plugin.json` | ✅ via Skill tool | (below) |
+| ⌨️ **Codex CLI / app** | `SKILL.md` or `.codex-plugin/plugin.json` | Optional trusted `UserPromptSubmit` hook | [installs/codex.md](installs/codex.md) |
+| 🌈 **Google Antigravity** | `.antigravity-plugin/plugin.json` | Always-on plugin rule | [installs/antigravity.md](installs/antigravity.md) |
+| 🎨 **Muse Code** | `.muse-plugin/plugin.json` | Optional approved `UserPromptSubmit` hook | [installs/muse.md](installs/muse.md) |
+| 🐋 **DeepSeek Harness** | `package.json` and `cordis.patch.yml` | Skill selection or `/second-arrow` | [installs/deepseek-harness.md](installs/deepseek-harness.md) |
+| 🦞 **OpenClaw** | Compatible Codex bundle | Skill selection or `/skill second-arrow` | [installs/openclaw.md](installs/openclaw.md) |
+| 🪽 **Hermes Agent** | `plugin.yaml` | `pre_llm_call` hook | [installs/hermes.md](installs/hermes.md) |
+| ⚡ **Grok Build** | `plugin.json` (root) | Skill selection or `/second-arrow` | [installs/grok.md](installs/grok.md) |
+| π **Pi** | `package.json` | Skill selection or `/skill:second-arrow` | [below](#pi) |
+| 🤖 **GitHub Copilot CLI** | `plugin.json` (root) | ⚠️ slash-invocable only | [installs/copilot.md](installs/copilot.md) |
 
 ### Claude Code
 
