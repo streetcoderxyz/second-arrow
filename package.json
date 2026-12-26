@@ -24,6 +24,8 @@
   },
   "files": [
     "plugin.json",
+    "plugin.yaml",
+    "__init__.py",
     "cordis.patch.yml",
     "skill.json",
     "commands/",
@@ -42,6 +44,7 @@
     "installs/codex.md",
     "installs/deepseek-harness.md",
     "installs/grok.md",
+    "installs/hermes.md",
     "installs/muse.md",
     "installs/openclaw.md",
     "README.md",

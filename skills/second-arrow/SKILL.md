@@ -15,8 +15,9 @@ Scan tone before responding whenever this skill is loaded. In Claude Code, use t
 
 - In Muse Code, use `/second-arrow:second-arrow`. The approved plugin hook asks Muse to load this skill on every submitted prompt.
 - In DeepSeek Harness and Grok Build, use `/second-arrow` or let the agent select the skill. In OpenClaw, use `/skill second-arrow` or let the agent select it.
+- In Hermes Agent, load the plugin skill with `skill_view("second-arrow:second-arrow")`. Use `skill_view` with the same name and the relative file path to open bundled mood and voice files.
 - In Codex, handle `$second-arrow voice [name | random | reset]` using [the Codex voice settings](references/codex-voice.md). Resolve the configured voice using that file when a reframe needs it. In Claude Code, use the existing `/voice` command and its stored preference.
-- In Antigravity, Muse Code, DeepSeek Harness, OpenClaw, and Grok Build, keep voice choices in the current conversation. With the skill invoked, `voice` lists the seven voices and the current choice, `voice <name>` sets it, and `voice random` or `voice reset` restores default routing. Accept equivalent plain-language requests.
+- In Antigravity, Muse Code, DeepSeek Harness, OpenClaw, Hermes Agent, and Grok Build, keep voice choices in the current conversation. With the skill invoked, `voice` lists the seven voices and the current choice, `voice <name>` sets it, and `voice random` or `voice reset` restores default routing. Accept equivalent plain-language requests.
 - Handle explicit mood requests (`mood check`, `mood recent`, `mood patterns`) using [the mood scale](mood-scale/scale.md). Route explicit voice and mood requests before tone scanning.
 - For other messages, check for a session-close cue before treating praise as a voice trigger.
 

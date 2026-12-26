@@ -45,6 +45,11 @@ const checks = [
     }
   },
   {
+    name: 'Hermes Agent plugin manifest and entry point are available',
+    test: () => fs.existsSync(path.join(__dirname, 'plugin.yaml')) &&
+      fs.existsSync(path.join(__dirname, '__init__.py'))
+  },
+  {
     name: 'DeepSeek Harness bundle declares its patch and provider',
     test: () => fs.existsSync(path.join(__dirname, packageManifest.dsh.bundle.patch)) &&
       fs.existsSync(path.join(__dirname, packageManifest.main))
