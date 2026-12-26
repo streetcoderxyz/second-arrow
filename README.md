@@ -271,7 +271,6 @@ All supported agents share `skills/second-arrow/`.
 | **Hermes Agent** | `plugin.yaml` | `pre_llm_call` hook | [installs/hermes.md](installs/hermes.md) |
 | **Grok Build** | `plugin.json` (root) | Skill selection or `/second-arrow` | [installs/grok.md](installs/grok.md) |
 | **Pi** | `package.json` | Skill selection or `/skill:second-arrow` | [below](#pi) |
-| **Gemini CLI** | `gemini-extension.json` | ✅ via `BeforeAgent` hook | [installs/gemini.md](installs/gemini.md) |
 | **GitHub Copilot CLI** | `plugin.json` (root) | ⚠️ slash-invocable only | [installs/copilot.md](installs/copilot.md) |
 
 ### Claude Code
@@ -312,15 +311,6 @@ pi install git:github.com/streetcoderxyz/second-arrow
 ```
 
 Start Pi and use `/skill:second-arrow` to invoke the skill. For a mood check-in, use `/skill:second-arrow mood check`.
-
-### Gemini CLI
-
-```shell
-git clone https://github.com/streetcoderxyz/second-arrow.git ~/.gemini/extensions/second-arrow
-# then merge .gemini/settings.snippet.json into ~/.gemini/settings.json
-```
-
-Full instructions in [installs/gemini.md](installs/gemini.md).
 
 ### GitHub Copilot CLI
 

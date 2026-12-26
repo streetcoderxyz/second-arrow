@@ -34,7 +34,7 @@ Two open GitHub issues track this:
 - [github/copilot-cli#1023 — Prompt injection hooks for model](https://github.com/github/copilot-cli/issues/1023)
 - [github/copilot-cli#1139 — Support injecting hook output into LLM context](https://github.com/github/copilot-cli/issues/1139)
 
-Once either lands, this provider will be updated to ship a hook script matching the Codex and Gemini ports. Until then, the skill works manually.
+Once either lands, this provider will be updated to ship a hook script matching the Codex port. Until then, the skill works manually.
 
 ## Workaround
 
